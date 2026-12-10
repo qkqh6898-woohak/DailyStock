@@ -8,6 +8,12 @@
 - 계획 문서: [plan.md](plan.md) · 조사 문서: [research.md](research.md)
 - 매일 강의를 만드는 예약 작업 지시문: [prompts/daily-task.md](prompts/daily-task.md)
 
+## 5분 시작
+
+1. 앱 주소를 열고 **오늘** 탭에서 강의 한 편을 읽습니다.
+2. 용어를 눌러 뜻을 보고 ⭐로 저장합니다. **복습** 탭에서 카드를 확인합니다.
+3. PC에서 소스를 실행하려면 Node.js 22(CI 기준)로 `npm run serve`를 실행하고 <http://localhost:8080/>을 엽니다. 앱 빌드나 패키지 설치 없이 시작할 수 있습니다.
+
 ## 주요 기능
 
 | 탭 | 내용 |
@@ -130,19 +136,13 @@ node tools/serve.mjs            # http://localhost:8080 에서 앱 실행
 
 ### 폴더 구조
 
-```
-index.html, manifest.webmanifest, sw.js   앱 진입점·설치 정보·오프라인
-css/app.css                               스타일(라이트·다크)
-js/                                       화면과 로직(main 라우터, lesson, review, quiz, journal, calc, settings …)
-vendor/ts-fsrs.umd.js                     간격 반복 라이브러리(MIT)
-icons/                                    앱 아이콘
-curriculum/curriculum.json                8개 트랙 68강
-glossary/terms.json                       누적 용어 사전(예약 작업이 갱신)
-lessons/index.json, lessons/YYYY/MM/*.json 날짜별 강의
-tools/                                    검증·목록·사전·서버 도구
-tests/                                    단위 테스트 + 스모크 테스트
-prompts/daily-task.md                     예약 작업 지시문
-```
+| 경로 | 역할 |
+|---|---|
+| `index.html`, `manifest.webmanifest`, `sw.js`, `icons/` | 앱 진입점, 설치 정보, 오프라인 캐시, 아이콘 |
+| `js/`, `css/app.css`, `vendor/ts-fsrs.umd.js` | 화면과 로직, 라이트·다크 스타일, 간격 반복 라이브러리(MIT) |
+| `curriculum/curriculum.json`, `glossary/terms.json` | 8개 트랙 68강 커리큘럼과 누적 용어 사전 |
+| `lessons/index.json`, `lessons/YYYY/MM/*.json` | 강의 목록과 날짜별 강의 |
+| `tools/`, `tests/`, `prompts/daily-task.md` | 검증·목록·사전·서버 도구, 단위·스모크 테스트, 예약 작업 지시문 |
 
 ### 강의 파일 규칙(요약)
 
